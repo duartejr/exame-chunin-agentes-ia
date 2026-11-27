@@ -22,7 +22,11 @@ Em outro terminal, o deck local (slides + notas do apresentador):
 ./abrir.sh deck       # regenera deck/local/index.html; abra-o no navegador
 ```
 
-No deck: setas/espaço navegam, **N** mostra as notas, **F** tela cheia. Os links dos slides abrem
+No deck: setas/espaço/clique avançam, **N** mostra as notas, **F** tela cheia, **R** reinicia a animação
+do slide atual. As animações rodam aqui no visualizador local: nos slides marcados como automáticos
+(12, 13, 14, 17) os elementos entram sozinhos; nos demais (por exemplo 10 e 11) cada clique revela um
+passo; no slide final as shurikens são lançadas ao entrar. O modo Present do Google/Claude Slides não as
+executa, então use este visualizador para apresentar. Os links dos slides abrem
 runs, traces, prompts, modelos e a fila de review no MLflow local (`127.0.0.1:5000`), por isso mantenha
 o servidor rodando.
 

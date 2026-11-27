@@ -103,38 +103,79 @@ aside { display: none }
 h1 { font-size: 96px; font-weight: 600 } h2 { font-size: 64px; font-weight: 600 } h3 { font-size: 44px; font-weight: 600 }
 x-icon { display: block }
 table { border-collapse: collapse }
+
+[data-build-in] { transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1) }
+.pre[data-build-in] { opacity: 0 !important }
+.pre[data-build-in^="rise"] { transform: translateY(48px) }
+.pre[data-build-in^="drop"] { transform: translateY(-48px) }
+.pre[data-build-in^="left"] { transform: translateX(-90px) }
+.pre[data-build-in^="right"] { transform: translateX(90px) }
+.pre[data-build-in^="scale"], .pre[data-build-in^="pop"] { transform: scale(.82) }
 #notas { position: fixed; left: 0; right: 0; bottom: 0; max-height: 40%; overflow: auto; background: #1d1b24ee; color: #f4ecdc;
   font: 18px/1.5 sans-serif; padding: 16px 24px; white-space: pre-wrap; display: none }
 #notas a { color: #f08a4b }
 #num { position: fixed; right: 16px; bottom: 12px; color: #8a90a0; font: 14px sans-serif }
 """
 
-JS = """
+JS = r"""
 const ss = [...document.querySelectorAll('#palco > section')];
 ss.forEach(s => { for (const c of s.children) { if (getComputedStyle(c).position !== 'absolute') break; c.style.zIndex = '-1'; } });
 let i = Math.max(0, Math.min(ss.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
 const notas = document.getElementById('notas'), num = document.getElementById('num');
+let timers = [], pendentes = [];   // passos de clique ainda nao revelados (grupos de elementos)
+
+function agrupar(slide) {
+  // grupos por "order N"; sem order, cada elemento vira o proximo passo, em ordem de documento
+  const els = [...slide.querySelectorAll('[data-build-in]')]; const mapa = new Map(); let seq = 100;
+  els.forEach(e => {
+    const m = /order\s+(\d+)/.exec(e.dataset.buildIn); const k = m ? +m[1] : (seq++);
+    const auto = /\bauto\b/.test(e.dataset.buildIn);
+    if (!mapa.has(k)) mapa.set(k, { auto, els: [] }); mapa.get(k).els.push(e);
+  });
+  return [...mapa.entries()].sort((a, b) => a[0] - b[0]).map(x => x[1]);
+}
+function revela(g) { g.els.forEach(e => e.classList.remove('pre')); }
+function reiniciaSlide(slide) {
+  timers.forEach(clearTimeout); timers = [];
+  const grupos = agrupar(slide);
+  grupos.forEach(g => g.els.forEach(e => e.classList.add('pre')));
+  pendentes = [];
+  let t = 600;
+  grupos.forEach(g => {
+    if (g.auto) { timers.push(setTimeout(() => revela(g), t)); t += 520; }
+    else pendentes.push(g);
+  });
+  // embeds (x-embed virou iframe): recarrega para a animacao comecar do zero
+  slide.querySelectorAll('iframe[srcdoc]').forEach(f => { const d = f.getAttribute('srcdoc'); f.removeAttribute('srcdoc'); setTimeout(() => f.setAttribute('srcdoc', d), 50); });
+}
 function mostra() {
   ss.forEach((s, k) => s.classList.toggle('atual', k === i));
   const a = ss[i].querySelector('aside');
-  notas.innerHTML = a ? a.innerHTML.replace(/(https?:\\/\\/[^\\s<]+)/g, '<a href="$1" target="_blank">$1</a>') : '';
+  notas.innerHTML = a ? a.innerHTML.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank">$1</a>') : '';
   num.textContent = (i + 1) + ' / ' + ss.length;
   history.replaceState(null, '', '#' + (i + 1));
+  reiniciaSlide(ss[i]);
 }
+function avanca() {
+  if (pendentes.length) { revela(pendentes.shift()); return; }   // primeiro os builds por clique
+  i = Math.min(ss.length - 1, i + 1); mostra();
+}
+function volta() { i = Math.max(0, i - 1); mostra(); }
 function escala() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
   document.getElementById('palco').style.transform = `translate(-50%, -50%) scale(${k})`;
 }
 addEventListener('resize', escala);
 addEventListener('keydown', e => {
-  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) i = Math.min(ss.length - 1, i + 1);
-  else if (['ArrowLeft', 'PageUp'].includes(e.key)) i = Math.max(0, i - 1);
+  if (['ArrowRight', 'PageDown', ' '].includes(e.key)) avanca();
+  else if (['ArrowLeft', 'PageUp'].includes(e.key)) volta();
+  else if (e.key === 'r' || e.key === 'R') reiniciaSlide(ss[i]);
   else if (e.key === 'n' || e.key === 'N') notas.style.display = notas.style.display === 'block' ? 'none' : 'block';
   else if (e.key === 'f' || e.key === 'F') document.documentElement.requestFullscreen?.();
   else return;
-  e.preventDefault(); mostra();
+  e.preventDefault();
 });
-document.addEventListener('click', e => { if (!e.target.closest('a') && !e.target.closest('#notas')) { i = Math.min(ss.length - 1, i + 1); mostra(); } });
+document.addEventListener('click', e => { if (!e.target.closest('a') && !e.target.closest('#notas')) avanca(); });
 escala(); mostra();
 """
 
