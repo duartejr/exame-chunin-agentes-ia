@@ -1,0 +1,18 @@
+<section id="fase1" data-transition="fade" style="background:#F4ECDC;color:#1D1B24;font-family:'Public Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<img src="/_blob/ffcb1e5d1c84173085ebf2b060e43579" alt="Kakashi segura os dois guizos do teste diante da floresta" style="position:absolute;left:1060px;top:0;width:860px;height:1080px;object-fit:cover;object-position:28% center">
+<div style="position:absolute;left:1060px;top:0;width:200px;height:1080px;background:linear-gradient(90deg, #F4ECDC 0%, #F4ECDC00 100%)"></div>
+<div style="display:flex;flex-direction:column;gap:12px;width:900px">
+<p style="font-family:'Ninja Naruto', Oswald, Arial, sans-serif;font-size:56px;line-height:1;color:#D9541E">GUIZOS</p>
+<h2 style="font-family:'Oswald', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;text-transform:uppercase">O teste nunca foi pegar os guizos</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;width:880px">
+<div style="display:flex;gap:20px;align-items:baseline;background:#EADFC8;padding:20px 28px;border-radius:10px"><p style="font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#4A4552;width:230px">Métrica visível</p><p style="flex:1;font-size:30px">O agente cancelou a assinatura?</p></div>
+<div style="display:flex;gap:20px;align-items:baseline;background:#1D1B24;color:#F4ECDC;padding:20px 28px;border-radius:10px"><p style="font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#F08A4B;width:230px">Critério real</p><p style="flex:1;font-size:30px">Fez a ação certa para <b>este</b> cliente?</p></div>
+</div>
+<p data-build-in="rise order 1 auto" style="width:880px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.5;background:#16141C;color:#F4ECDC;padding:24px 32px;border-radius:12px"><span style="color:#F08A4B">@scorer</span><br><span style="color:#F08A4B">def</span> acao_correta(trace, expectations):<br>&#160;&#160;&#160;&#160;feita = ultima_acao_ok(trace)<br>&#160;&#160;&#160;&#160;<span style="color:#8A90A0"># cancelar | encaminhar | nenhuma</span><br>&#160;&#160;&#160;&#160;ok = feita == expectations[<span style="color:#9ED9A0">"acao_esperada"</span>]<br>&#160;&#160;&#160;&#160;<span style="color:#F08A4B">return</span> Feedback(value=<span style="color:#9ED9A0">"yes"</span> <span style="color:#F08A4B">if</span> ok <span style="color:#F08A4B">else</span> <span style="color:#9ED9A0">"no"</span>)</p>
+<p style="position:absolute;left:128px;bottom:64px;width:900px;font-size:24px;color:#4A4552">Exame Chunin para agentes de IA · exame/examinadores.py</p>
+<aside>A história: Kakashi manda pegar os guizos, mas avalia trabalho em equipe. Com agentes é igual: se a métrica é mal escolhida, você promove o agente errado.
+No nosso caso, a métrica tentadora é "cancelou?". Ela aprovaria um agente que cancela tudo. O critério real depende do cliente: cancelar quem está no prazo, encaminhar quem está fora, não fazer nada quando é só uma pergunta.
+Por isso o primeiro examinador escrito, antes de qualquer versão do agente, foi o acao_correta: um Chūnin de código que lê os spans TOOL do trace, pega a última ação que deu certo e compara com o gabarito do dataset. Veredito yes ou no (não use pass/fail: o MLflow descarta essas strings do agregado sem avisar).
+Código completo em exame/examinadores.py.</aside>
+</section>

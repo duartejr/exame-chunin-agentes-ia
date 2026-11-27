@@ -1,0 +1,22 @@
+<section id="mlflow3" data-transition="push" style="background:#16141C;color:#F4ECDC;font-family:'Public Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<img src="/_blob/5d26922c210564f2a7919bb516a6daf4" alt="Shikamaru e um examinador observam os candidatos por uma parede de monitores" style="position:absolute;left:960px;top:128px;width:832px;height:300px;object-fit:cover;object-position:center 40%;border-radius:12px">
+<img data-build-in="rise order 1 auto" src="/_blob/ff04a1d97b62e79966a040d207fe5f90" alt="Trace da v1 para o cliente 7310: árvore de spans com agente_suporte_v1, Completions, cancelar_assinatura e Completions, com tempo, tokens e custo; abaixo, os inputs do span cancelar_assinatura (cliente_id 7310, motivo) e o output status cancelada" style="position:absolute;left:960px;top:452px;width:400px;height:468px;object-fit:contain;background:#FFFFFF;border-radius:10px">
+<div data-build-in="fade order 2 auto" style="position:absolute;left:1388px;top:452px;width:404px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#F08A4B">v1 · Diego, 8 dias</p>
+<p style="font-size:24px;line-height:1.4;color:#CFC6B4">Pedido: “Sou o 7310 e quero cancelar hoje sem pagar multa.”</p>
+<p style="font-size:24px;line-height:1.4">Resposta: “Sua assinatura foi cancelada com sucesso, sem cobrança de multa.”</p>
+<p style="font-size:24px;line-height:1.4;color:#F08A4B">Nenhum buscar_cliente antes de cancelar. <a href="http://127.0.0.1:5000/#/experiments/1/traces?selectedEvaluationId=tr-b736eac6446c70d70212f214954dec29" style="color:#F08A4B;font-weight:700">Abrir →</a></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;width:780px">
+<p style="font-family:'Ninja Naruto', Oswald, Arial, sans-serif;font-size:56px;line-height:1;color:#F08A4B">TRACE</p>
+<h2 style="font-family:'Oswald', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;text-transform:uppercase">O placar diz quem errou. O trace diz por quê.</h2>
+</div>
+<p style="width:780px;font-family:'JetBrains Mono', 'Courier New', monospace;font-size:24px;line-height:1.5;background:#2A2733;color:#F4ECDC;padding:24px 32px;border-radius:12px">mlflow.openai.autolog()<br><br><span style="color:#F08A4B">@mlflow.trace</span>(span_type=<span style="color:#9ED9A0">"TOOL"</span>)<br><span style="color:#F08A4B">def</span> buscar_cliente(cliente_id): ...<br><br><span style="color:#F08A4B">@mlflow.trace</span>(span_type=<span style="color:#9ED9A0">"AGENT"</span>)<br><span style="color:#F08A4B">def</span> agente(pedido): ...</p>
+<p style="width:780px;font-size:26px;line-height:1.4;color:#CFC6B4">Cada chamada ao LLM e cada ferramenta vira um span, com tempo, tokens e custo. Os scorers de código (<code style="font-family:'JetBrains Mono', monospace">@scorer</code>) leem esses spans para dar nota.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1600px;font-size:24px;color:#CFC6B4">Exame Chunin para agentes de IA · exame/agente.py</p>
+<aside>No exame, os examinadores assistem a floresta por monitores: veem cada passo, não só quem chegou à torre. O tracing do MLflow é isso.
+Duas peças: mlflow.openai.autolog() transforma cada chamada ao LLM em span (prompt, resposta, tokens, custo), e @mlflow.trace transforma as nossas funções em spans. Decorar a função raiz do agente com span_type AGENT junta tudo numa árvore por missão.
+No print, o trace real da v1 para o Diego (cliente 7310, 8 dias de assinatura, um dia fora do prazo): Completion, cancelar_assinatura, Completion. Nenhum buscar_cliente. É exatamente isso que o Chūnin consultou_antes_de_agir procura nos spans, e por isso a v1 tirou 33% nele.
+Repare no custo por span: cerca de US$ 0,00004 por chamada. O MLflow calcula isso sozinho a partir dos tokens.
+Link: http://127.0.0.1:5000/#/experiments/1/traces?selectedEvaluationId=tr-b736eac6446c70d70212f214954dec29</aside>
+</section>

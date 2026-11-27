@@ -1,0 +1,36 @@
+# Configuracao do agente de boas-vindas e do contrato do seu prompt.
+# Este arquivo e a fonte da verdade: mudar o contrato e uma mudanca revisada em PR.
+
+experimento: guardiao-prompts
+
+prompt:
+  nome: atendimento-boas-vindas
+  # cada mensagem do prompt de chat vem de um .md (caminhos relativos a este arquivo)
+  arquivos:
+    system: prompts/boas-vindas/system.md
+    user: prompts/boas-vindas/user.md
+  # variaveis obrigatorias, por mensagem; qualquer outra variavel tambem e erro
+  contrato:
+    system: [nome_cliente, plano, politica_cancelamento]
+    user: [mensagem]
+  # registrado junto com cada versao; uma versao sem estes campos e bloqueada
+  model_config:
+    provider: gateway
+    model_name: agente-suporte-llm
+    temperature: 0.3
+    max_tokens: 300
+  model_config_obrigatoria: [model_name, temperature]
+
+aliases:
+  producao: producao
+  fallback: ultima-valida
+
+agente:
+  modelo_registrado: agente-boas-vindas
+  politica_cancelamento: >-
+    Cancelamento sem multa em ate 7 dias da assinatura; depois disso,
+    encaminhar para um humano.
+
+vigia:
+  host: 127.0.0.1
+  porta: 5055

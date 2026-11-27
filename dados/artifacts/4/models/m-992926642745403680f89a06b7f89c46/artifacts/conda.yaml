@@ -1,0 +1,10 @@
+channels:
+- conda-forge
+dependencies:
+- python=3.12.3
+- pip
+- pip:
+  - mlflow==3.17.2
+  - openai
+  - pydantic
+name: mlflow-env

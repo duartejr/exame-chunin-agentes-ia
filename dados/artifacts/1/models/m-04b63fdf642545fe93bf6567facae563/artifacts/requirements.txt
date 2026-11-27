@@ -1,0 +1,4 @@
+mlflow==3.17.2
+openai
+python-dotenv
+pydantic

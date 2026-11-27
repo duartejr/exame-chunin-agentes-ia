@@ -1,0 +1,54 @@
+# Agente de triagem: le a mensagem do cliente e devolve um JSON estruturado.
+# Este arquivo e a fonte da verdade do contrato, incluindo o FORMATO DA SAIDA.
+# Mudar o schema e mudanca de contrato: gera versao nova do prompt E do modelo.
+
+prompt:
+  nome: atendimento-triagem
+  arquivos:
+    system: prompts/system.md
+    user: prompts/user.md
+  contrato:
+    system: [produtos, canais_humanos]
+    user: [mensagem]
+  model_config:
+    provider: gateway
+    model_name: agente-suporte-llm
+    temperature: 0
+    max_tokens: 300
+  model_config_obrigatoria: [model_name, temperature]
+
+  # Saida estruturada (JSON Schema, modo strict da OpenAI):
+  # - todo objeto com additionalProperties: false;
+  # - TODOS os campos em required; campo opcional = tipo com "null";
+  # - "null" SEMPRE entre aspas (sem aspas o YAML le como vazio e o schema quebra).
+  response_format:
+    type: object
+    additionalProperties: false
+    required: [intencao, urgencia, cliente_id, precisa_humano, resumo]
+    properties:
+      intencao:
+        type: string
+        enum: [cancelar, duvida_plano, reclamacao, fora_do_escopo]
+        description: o que o cliente quer
+      urgencia:
+        type: string
+        enum: [baixa, media, alta]
+      cliente_id:
+        type: [string, "null"]
+        description: codigo do cliente citado na mensagem, ou null se nao houver
+      precisa_humano:
+        type: boolean
+        description: true se o caso deve ir para um atendente humano
+      resumo:
+        type: string
+        description: uma frase, em portugues
+
+aliases:
+  producao: producao
+  fallback: ultima-valida
+
+agente:
+  modelo_registrado: agente-triagem
+  exemplo: [{mensagem: "Quero cancelar minha assinatura, sou o cliente 5530."}]
+  produtos: StreamFlix, planos Basico, Premium e Familia
+  canais_humanos: retencao (cancelamentos fora do prazo) e ouvidoria (reclamacoes graves)

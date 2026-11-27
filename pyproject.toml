@@ -1,0 +1,13 @@
+[project]
+name = "exame-chunin"
+version = "0.1.0"
+description = "Add your description here"
+requires-python = ">=3.12"
+dependencies = [
+    "jsonschema>=4.26.0",
+    "litellm>=1.110.0",
+    "mlflow==3.17.2",
+    "openai>=3.55.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+]

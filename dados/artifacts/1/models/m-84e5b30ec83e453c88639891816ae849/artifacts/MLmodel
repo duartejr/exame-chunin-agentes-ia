@@ -1,0 +1,33 @@
+artifact_path: @@RAIZ@@/mlruns-data/artifacts/1/models/m-84e5b30ec83e453c88639891816ae849/artifacts
+flavors:
+  python_function:
+    cloudpickle_version: 3.1.3
+    code: code
+    config:
+      prompt: prompts:/agente-suporte/3
+      versao: v3
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pyfunc.loaders.code_model
+    model_code_path: @@RAIZ@@/exame/agente_modelo.py
+    python_version: 3.12.3
+    streamable: false
+is_signature_from_type_hint: true
+mlflow_version: 3.17.2
+model_id: m-84e5b30ec83e453c88639891816ae849
+model_size_bytes: 930
+model_uuid: m-84e5b30ec83e453c88639891816ae849
+prompts:
+- prompts:/agente-suporte/3
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: json_object
+signature:
+  inputs: '[{"type": "object", "properties": {"pedido": {"type": "string", "required":
+    true}}, "required": true}]'
+  outputs: '[{"type": "string", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-11-19 20:58:45.121093'

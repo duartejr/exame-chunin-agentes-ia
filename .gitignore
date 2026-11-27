@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+
+# Segredos e estado local (nunca publicar)
+.env
+mlruns-data/
+guardiao/.vigia_secret
+.claude/
+.playwright-mcp/
+*.log
+
+# Rascunhos de imagem (recortes brutos com prefixo _)
+imagens/*/_*

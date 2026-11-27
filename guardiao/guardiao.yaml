@@ -1,0 +1,7 @@
+# Configuracao compartilhada por todos os agentes do guardiao.
+tracking_uri: http://127.0.0.1:5000
+experimento: guardiao-prompts
+
+vigia:
+  host: 127.0.0.1
+  porta: 5055

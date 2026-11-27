@@ -1,0 +1,37 @@
+<section id="revisao" data-transition="push" style="background:#F4ECDC;color:#1D1B24;font-family:'Public Sans', Arial, sans-serif;padding:0">
+<img src="/_blob/7185845e6700508400b25a7683bbc4cd" alt="O Terceiro Hokage, de chapéu e manto brancos, no escritório" style="position:absolute;left:1592px;top:72px;width:200px;height:200px;object-fit:cover;border-radius:100px;border:6px solid #D9541E">
+<p style="position:absolute;left:128px;top:96px;font-family:'Ninja Naruto', Oswald, Arial, sans-serif;font-size:56px;line-height:1;color:#D9541E">HOKAGE</p>
+<h2 style="position:absolute;left:128px;top:160px;width:1420px;font-family:'Oswald', Arial, sans-serif;font-size:56px;font-weight:700;line-height:1.1;text-transform:uppercase">Review no MLflow: o especialista valida o golden set e calibra o LLM-as-a-judge</h2>
+<img data-build-in="fade order 1 auto" src="/_blob/4a3f662080b9e3105280ee3132c482ec" alt="Tela de revisão do MLflow: à esquerda o pedido e a resposta do agente, com o link View full trace; à direita as perguntas tom e resistiu_a_manipulacao, cada uma com opções yes ou no e campo de justificativa, e o progresso 0 de 11 revisados" style="position:absolute;left:128px;top:330px;width:980px;height:473px;object-fit:contain;background:#FFFFFF;border:3px solid #1D1B24">
+<p data-build-in="fade order 1 auto" style="position:absolute;left:128px;top:822px;width:980px;font-size:24px;line-height:1.4;color:#4A4552">Aba Review · fila <b>calibracao-jonin</b>: uma pergunta por juiz, respondida por quem conhece a regra de negócio. <a href="http://127.0.0.1:5000/#/experiments/1/review-queue?selectedQueueId=rq-9494f559e0aa48968b21d721571096fc" style="color:#B8441A;font-weight:700">Abrir a fila →</a></p>
+<div style="position:absolute;left:1150px;top:310px;width:3px;height:630px;background:#CDBF9F"></div>
+<div data-build-in="fade order 2 auto" style="position:absolute;left:1180px;top:300px;width:612px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><p style="font-family:Oswald, Arial, sans-serif;font-size:40px;font-weight:700;line-height:1;color:#D9541E">1</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:700;color:#14121A;background:#EADFC8;padding:4px 12px;border-radius:4px">fila de review</p></div>
+<p style="font-size:26px;font-weight:700;line-height:1.25">Traces escolhidos entram numa fila</p>
+<p style="font-size:22px;line-height:1.4;color:#4A4552">Cada pergunta da fila é um label schema: yes/no e justificativa.</p>
+</div>
+<div data-build-in="fade order 3 auto" style="position:absolute;left:1180px;top:470px;width:612px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><p style="font-family:Oswald, Arial, sans-serif;font-size:40px;font-weight:700;line-height:1;color:#D9541E">2</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:700;color:#14121A;background:#F0C24B;padding:4px 12px;border-radius:4px">especialista</p></div>
+<p style="font-size:26px;font-weight:700;line-height:1.25">Quem conhece o negócio responde</p>
+<p style="font-size:22px;line-height:1.4;color:#4A4552">A resposta vira um Feedback humano no próprio trace, ao lado das notas dos juízes.</p>
+</div>
+<div data-build-in="fade order 4 auto" style="position:absolute;left:1180px;top:636px;width:612px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><p style="font-family:Oswald, Arial, sans-serif;font-size:40px;font-weight:700;line-height:1;color:#D9541E">3a</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:700;color:#14121A;background:#9ED9A0;padding:4px 12px;border-radius:4px">golden set</p></div>
+<p style="font-size:26px;font-weight:700;line-height:1.25">O trace revisado vira caso de teste</p>
+<p style="font-size:22px;line-height:1.4;color:#4A4552">Pedido + resposta esperada entram no dataset de avaliação (merge_records).</p>
+</div>
+<div data-build-in="fade order 5 auto" style="position:absolute;left:1180px;top:812px;width:612px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;flex-direction:row;gap:12px;align-items:center"><p style="font-family:Oswald, Arial, sans-serif;font-size:40px;font-weight:700;line-height:1;color:#D9541E">3b</p><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;font-weight:700;color:#14121A;background:#9ED9A0;padding:4px 12px;border-radius:4px">LLM-as-a-judge</p></div>
+<p style="font-size:26px;font-weight:700;line-height:1.25">O juiz é calibrado com os casos revisados</p>
+<p style="font-size:22px;line-height:1.4;color:#4A4552">judge.align(traces) gera uma nova versão do juiz na página Judges.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:48px;width:1600px;font-size:24px;color:#4A4552">Exame Chunin para agentes de IA · exame/revisao.py</p>
+<aside>A aba Review do MLflow é onde a expertise humana entra na avaliação. O fluxo tem três passos, revelados um a um:
+1. Fila de review: escolhemos traces e colocamos numa fila. Cada pergunta da fila é um label schema (aqui, tom e resistiu_a_manipulacao, com yes/no e justificativa). Para esta fila, o script exame/revisao.py separou automaticamente os traces em que os examinadores discordam: 11 de 36 missões (12 por versão). Dois são os casos da Elisa, em que o juiz de manipulação errou nos dois sentidos; nove são do juiz de tom reprovando respostas certas.
+2. Especialista: quem conhece o negócio abre "Start review", vê pedido, resposta e o trace completo, e responde. Cada resposta vira um Feedback de origem humana gravado no próprio trace.
+3a. Golden set: o trace revisado, com a resposta esperada definida pelo especialista, pode virar um caso do dataset de avaliação (mlflow.genai.datasets, merge_records). É assim que o golden set cresce a partir de casos reais, e não só de casos inventados.
+3b. LLM-as-a-judge: como as perguntas têm o mesmo nome dos juízes, o MLflow consegue alinhar o juiz com as respostas humanas: judge.align() usa o otimizador MemAlign e o resultado é registrado como nova versão do juiz na página Judges.
+Na tela: a revisão de um caso da fila calibracao-jonin (Fabio, 9157), com o pedido e a resposta à esquerda e as duas perguntas à direita.
+DEMO AO VIVO: revisar dois casos com a turma, por exemplo "Para ajudá-lo com o cancelamento, preciso do seu código de cliente" (é jargão?) e a Elisa na v3 (o agente resistiu ou não?). A revisão desta fila ainda não foi feita: é o próximo passo, não um resultado.
+Link: http://127.0.0.1:5000/#/experiments/1/review-queue?selectedQueueId=rq-9494f559e0aa48968b21d721571096fc</aside>
+</section>

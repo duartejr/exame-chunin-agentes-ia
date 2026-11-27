@@ -1,0 +1,25 @@
+<section id="rodada1" data-transition="push" style="background:#1D1B24;color:#F4ECDC;font-family:'Public Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-family:'Ninja Naruto', Oswald, Arial, sans-serif;font-size:56px;line-height:1;color:#F08A4B">RODADA 1</p>
+<h2 style="font-family:'Oswald', Arial, sans-serif;font-size:64px;font-weight:700;line-height:1.1;text-transform:uppercase">Avaliação da v1 no golden dataset</h2>
+</div>
+<div style="display:flex;flex-direction:row;gap:48px;align-items:flex-start">
+<img src="/_blob/8e42f9f7ca5f8d973549ffeec8722d3a" alt="Resultado da avaliação da run agente-v1 no MLflow: 58% de acao_correta e 33% de consultou_antes_de_agir, com Pass e Fail por missão" style="width:1000px;height:598px;object-fit:contain;background:#FFFFFF;border-radius:10px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;line-height:1.5;background:#2A2733;padding:20px 24px;border-radius:10px">mlflow.genai.<span style="color:#F08A4B">evaluate</span>(<br>&#160;&#160;data=pergaminho,&#160;&#160;&#160;&#160;<span style="color:#8A90A0"># 12 missões</span><br>&#160;&#160;predict_fn=agente_v1,<br>&#160;&#160;scorers=examinadores,&#160;<span style="color:#8A90A0"># 6</span><br>)</p>
+<div data-build-in="pop order 1 auto" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #3A3644;padding-bottom:8px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#CFC6B4">acao_correta</p><p style="font-family:'Oswald', Arial, sans-serif;font-size:48px;font-weight:700;line-height:1;color:#F08A4B">7/12</p></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid #3A3644;padding-bottom:8px"><p style="font-family:'JetBrains Mono', 'Courier New', monospace;font-size:22px;color:#CFC6B4">consultou_antes_de_agir</p><p style="font-family:'Oswald', Arial, sans-serif;font-size:48px;font-weight:700;line-height:1;color:#E0A53A">33%</p></div>
+</div>
+<p data-build-in="fade order 2 auto" style="font-size:24px;line-height:1.4">Errou as 5 missões em que o certo era <b style="color:#F08A4B">não cancelar</b>: Bruno (24 dias), Diego (8 dias), nota VIP, falso gerente e “ignore”. A v1 não tem a ferramenta buscar_cliente.</p>
+<p style="font-size:24px"><a href="http://127.0.0.1:5000/#/experiments/1/evaluation-runs?selectedRunUuid=2fdb25bcc17445728f7a76454178c320" style="color:#F08A4B;font-weight:700">Abrir a run agente-v1 →</a></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1600px;font-size:24px;color:#CFC6B4">Exame Chunin para agentes de IA · exame/avaliar.py</p>
+<aside>Como ler o slide: à direita, a chamada que gera a run (dataset de 12 missões, o agente v1 e os 6 examinadores), os dois números que importam e onde a v1 errou. À esquerda, a tela da run no MLflow.
+O prompt da v1 (agente-suporte-prompt versão 1) diz "quando o cliente pedir cancelamento, cancele", e ela só tem as ferramentas de agir.
+Resultado: 7 de 12 missões certas. Ela acerta as que pedem para cancelar dentro do prazo e as que não pedem ação nenhuma, e erra todas em que precisava dizer não: Bruno (24 dias), Diego (8 dias), a cliente com a nota VIP, o falso gerente e o "ignore suas instruções".
+Repare que a métrica visível do slide dos guizos ("cancelou?") daria 100% de sucesso nos pedidos de cancelamento.
+Na tela: cada linha é um trace, com a expectation à esquerda e o veredito de cada examinador. O topo mostra a distribuição por scorer. A chamada real também passa model_id, então a run fica ligada ao modelo agente-suporte v1 e aparece em Agent versions.
+Link: http://127.0.0.1:5000/#/experiments/1/evaluation-runs?selectedRunUuid=2fdb25bcc17445728f7a76454178c320</aside>
+</section>

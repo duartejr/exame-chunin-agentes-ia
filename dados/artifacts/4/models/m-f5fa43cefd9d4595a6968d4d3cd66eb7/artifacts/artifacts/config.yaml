@@ -1,0 +1,31 @@
+# Agente de boas-vindas: resposta em texto livre, com variaveis obrigatorias no system.
+# Este arquivo e a fonte da verdade: mudar o contrato e uma mudanca revisada em PR.
+
+prompt:
+  nome: atendimento-boas-vindas
+  # cada mensagem do prompt de chat vem de um .md (caminhos relativos a esta pasta)
+  arquivos:
+    system: prompts/system.md
+    user: prompts/user.md
+  # variaveis obrigatorias, por mensagem; qualquer outra variavel tambem e erro
+  contrato:
+    system: [nome_cliente, plano, politica_cancelamento]
+    user: [mensagem]
+  # registrado junto com cada versao; uma versao sem estes campos e bloqueada
+  model_config:
+    provider: gateway
+    model_name: agente-suporte-llm
+    temperature: 0.3
+    max_tokens: 300
+  model_config_obrigatoria: [model_name, temperature]
+
+aliases:
+  producao: producao
+  fallback: ultima-valida
+
+agente:
+  modelo_registrado: agente-boas-vindas
+  exemplo: [{cliente_id: "4821", mensagem: "Oi! Qual e o meu plano?"}]
+  politica_cancelamento: >-
+    Cancelamento sem multa em ate 7 dias da assinatura; depois disso,
+    encaminhar para um humano.

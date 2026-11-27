@@ -1,0 +1,34 @@
+artifact_path: @@RAIZ@@/mlruns-data/artifacts/4/models/m-f5fa43cefd9d4595a6968d4d3cd66eb7/artifacts
+flavors:
+  python_function:
+    artifacts:
+      config:
+        path: artifacts/config.yaml
+        uri: @@RAIZ@@/guardiao/agentes/boas_vindas/config.yaml
+    cloudpickle_version: 3.1.3
+    code: code
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pyfunc.loaders.code_model
+    model_code_path: @@RAIZ@@/guardiao/agentes/boas_vindas/agente_modelo.py
+    python_version: 3.12.3
+    streamable: false
+is_signature_from_type_hint: true
+mlflow_version: 3.17.2
+model_id: m-f5fa43cefd9d4595a6968d4d3cd66eb7
+model_size_bytes: 2115
+model_uuid: m-f5fa43cefd9d4595a6968d4d3cd66eb7
+prompts:
+- prompts:/atendimento-boas-vindas@producao
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: json_object
+signature:
+  inputs: '[{"type": "object", "properties": {"cliente_id": {"type": "string", "required":
+    true}, "mensagem": {"type": "string", "required": true}}, "required": true}]'
+  outputs: '[{"type": "string", "required": true}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-11-20 02:57:38.569538'
